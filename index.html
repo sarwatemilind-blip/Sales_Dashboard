@@ -1877,7 +1877,7 @@ tgt.forEach(r => {
     });
 
     const beBrandRows = Object.values(beBrandMap)
-        .filter(r => r.targetVal > 0 || r.achVal > 0 || r.lastYearVal > 0)
+        .filter(r => r.targetVal > 0 || Math.abs(r.achVal) > 0.01 || Math.abs(r.lastYearVal) > 0.01)
         .sort((a,b) => a.emp_name.localeCompare(b.emp_name) || b.targetVal - a.targetVal);
     
     lastDashboardData.beBrands = beBrandRows.map(r => {
@@ -1900,7 +1900,7 @@ tgt.forEach(r => {
     });
 
 
-    const teamRows = Object.values(teamMap).filter(t => t.total.targetVal > 0 || t.total.achVal > 0)
+    const teamRows = Object.values(teamMap).filter(t => t.total.targetVal > 0 || Math.abs(t.total.achVal) > 0.01)
       .sort((a,b) => b.total.targetVal - a.total.targetVal);
     
     lastDashboardData.team = teamRows.map(t => {
