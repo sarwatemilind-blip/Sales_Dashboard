@@ -2543,7 +2543,7 @@ async function loadStockStatementData(){
     } while (added);
     return Array.from(ids);
   }
-  const queryScopeIds = [...new Set([...getSubtreeIds(scopeKey), 'overall'])];
+  const queryScopeIds = [...new Set([...scopeIds, ...getSubtreeIds(scopeKey), 'overall'])];
   let currentSales = [];
   try {
     const isCompanyOverall = selectedEmpId === 'overall' && (session.designation === 'ADMIN' || session.designation === 'VP');
